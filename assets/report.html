@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<style>
+:root{--paper:#fbfaf6;--ink:#25211d;--muted:#625c52;--line:#d5ccbe;--wash:#f1ede4;--accent:#a1352e;--green:#344f43;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.shell{width:min(1024px,100% - 40px);margin-inline:auto}
+.mast{border-top:6px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:18px}
+.mast p{margin:8px 0;font-size:.77rem;font-weight:650;letter-spacing:.13em;color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:8px 21px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+nav a{color:var(--muted)}
+header,section,footer{scroll-margin-top:14px}
+.lead{margin:38px 0 32px}
+.kicker,.source{font-size:.83rem;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;margin:0}
+h1{font-size:clamp(2.15rem,5vw,4rem);max-width:18ch}
+h2{font-size:clamp(1.58rem,3vw,2.35rem);margin-bottom:15px}
+h3{font-size:1.3rem;margin-bottom:9px}
+p{margin:0 0 .75rem}
+.verdict{font-size:clamp(1.03rem,2.1vw,1.3rem);max-width:48em;border-left:4px solid var(--accent);padding:12px 17px;margin:20px 0 0;background:var(--wash);font-weight:650}
+.section{border-top:1px solid var(--ink);padding:19px 0 0;margin:35px 0}
+.story{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.story:first-of-type{border-top:0;padding-top:3px}
+.claims{margin:10px 0;display:grid;gap:.4em}
+.claims div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:.45em;font-size:.94em}
+.claims dt{font-weight:650;color:var(--green)}
+.claims dd{margin:0}
+figure{margin:0}
+.media{display:grid;gap:13px}
+.media img,.media video{display:block;width:100%;max-height:480px;object-fit:contain;background:var(--wash);border:1px solid var(--line)}
+.media video{aspect-ratio:16/9}
+figcaption{margin-top:5px;font-size:.82rem;color:var(--muted)}
+.cues,.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.cues article{padding:15px;background:var(--wash);border-top:2px solid var(--green)}
+.cues:first-child,.highlights .media{min-width:0}
+.highlights:has(> :only-child){grid-template-columns:minmax(0,640px)}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;margin:23px 0 5px}
+.diagram{background:var(--wash);padding:12px;color:var(--green);font-size:.75rem;text-align:center;border:1px solid var(--line);font-weight:650}
+.court{border:1px solid var(--green);width:72%;margin:5px auto 8px}
+.court span{display:block;padding:3px}
+.court .target{margin-left:50%;background:#e0e8df;border-left:1px solid var(--green)}
+.court .net{border-block:2px solid var(--green)}
+.cameras{display:flex;justify-content:space-evenly;gap:8px;color:var(--accent)}
+.index{padding-left:1.25em;color:var(--muted);font-size:.91rem}
+.index li{margin-bottom:.42rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted);font-size:.82rem}
+@media(max-width:650px){.shell{width:calc(100% - 28px)}.story,.cues,.highlights,.setup{grid-template-columns:minmax(0,1fr);gap:13px}.lead{margin:24px 0}.section{margin:25px 0}.claims div{grid-template-columns:4.65em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="mast"><p>球场笔记 · 训练复盘</p></div>
+<nav aria-label="目录"><a href="#technique">动作对照</a><a href="#practice">下次怎么练</a>$highlight_nav<a href="#sources">证据索引</a></nav>
+<header class="lead"><p class="kicker">$edition</p><h1>$title</h1><p class="verdict">$verdict</p></header>
+<main>
+<section id="technique" class="section"><h2>动作对照</h2>$stories</section>
+<section id="practice" class="section"><h2>下次怎么练</h2><div class="cues">$drills</div>
+<div class="setup">
+<figure class="diagram" aria-label="示意图。喂球人在对侧，目标区在对侧斜线深区，球员在近端，手机在底线外侧后方或正后方。">
+<div class="court" aria-hidden="true"><span class="target">目标区</span><span>喂球人</span><span class="net">球网</span><span>球员</span></div>
+<div class="cameras" aria-hidden="true"><span>侧后方手机</span><span>正后方手机</span></div>
+</figure>
+<p>$setup</p>
+</div></section>
+$highlights
+<section id="sources" class="section"><h2>证据索引</h2><p>$coverage</p><ul class="index">$sources</ul></section>
+</main>
+<footer>$footer</footer>
+</div>
+</body>
+</html>
